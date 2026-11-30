@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELVTD Asset Forge — Symbol Halftone</title>
+  <style>
+    :root { --bg: #0f1311; --panel: #151b18; --ink: #eef2ef; --muted: #93a198; --border: #26302a; --accent: #b8e936; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink);
+      display: grid; grid-template-columns: 320px 1fr; min-height: 100vh;
+    }
+    aside {
+      border-right: 1px solid var(--border); background: var(--panel); padding: 20px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    h1 { font-size: 16px; margin: 0; letter-spacing: -0.01em; }
+    .sub { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+    .group { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    label { font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    select { padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #0f1311; color: var(--ink); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .row { display: flex; gap: 8px; }
+    button {
+      padding: 8px 12px; border-radius: 7px; border: 1px solid var(--border);
+      background: #1b221e; color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #0f1311; border-color: var(--accent); }
+    main { display: flex; align-items: center; justify-content: center; padding: 28px; }
+    .stage {
+      background: repeating-conic-gradient(#1b221e 0% 25%, #121714 0% 50%) 50% / 16px 16px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    svg { display: block; max-width: 100%; max-height: 80vh; }
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      aside { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>Symbol Halftone Matrix</h1>
+      <p class="sub">Convert any image (or built-in specimen) into geometric SVG symbol rasters inspired by tactile textiles.</p>
+    </div>
+
+    <div class="group">
+      <label>Source Image <input id="fileInput" type="file" accept="image/*" style="width:170px;" /></label>
+      <button id="btnDemo" type="button">Load Lit Sphere Demo</button>
+    </div>
+
+    <div class="group">
+      <label>Symbol Shape
+        <select id="symbolType">
+          <option value="plus">Plus (+)</option>
+          <option value="concentric">Concentric Ring</option>
+          <option value="square">Square Block</option>
+          <option value="diagonal">Diagonal Slash</option>
+          <option value="target">Target Cross</option>
+          <option value="dot">Halftone Dot</option>
+        </select>
+      </label>
+      <label>Grid Columns <span id="colsVal">32</span></label>
+      <input id="cols" type="range" min="14" max="64" value="32" />
+
+      <label>Symbol Scale <span id="scaleVal">0.85</span></label>
+      <input id="symScale" type="range" min="0.3" max="1.2" step="0.05" value="0.85" />
+
+      <label>Min Luminance Cutoff <span id="cutVal">0.12</span></label>
+      <input id="cutoff" type="range" min="0" max="0.6" step="0.02" value="0.12" />
+    </div>
+
+    <div class="group">
+      <label>Symbol Color <input id="fgColor" type="color" value="#b8e936" /></label>
+      <label>Background <input id="bgColor" type="color" value="#0c120e" /></label>
+      <label><input id="transparentBg" type="checkbox" /> Transparent Alpha</label>
+      <label><input id="invertLum" type="checkbox" /> Invert Brightness</label>
+    </div>
+
+    <div class="group">
+      <button id="expSvg" class="primary" type="button">Export Vector SVG</button>
+      <button id="expPng" type="button">Export PNG</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="stage">
+      <svg id="preview" xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 800 800"></svg>
+    </div>
+  </main>
+
+  <script>
+    const srcCanvas = document.createElement('canvas');
+    let srcW = 800, srcH = 800;
+
+    function createDemoSpecimen() {
+      srcW = 800; srcH = 800;
+      srcCanvas.width = srcW; srcCanvas.height = srcH;
+      const ctx = srcCanvas.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = '#050806';
+      ctx.fillRect(0, 0, srcW, srcH);
+
+      const g = ctx.createRadialGradient(330, 310, 20, 400, 400, 290);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.45, '#99a89d');
+      g.addColorStop(0.82, '#222b25');
+      g.addColorStop(1, '#050806');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(400, 400, 290, 0, Math.PI * 2);
+      ctx.fill();
+      render();
+    }
+
+    function glyphFor(type, cx, cy, size, color) {
+      const r = size / 2;
+      const sw = Math.max(1.2, size * 0.22);
+      if (type === 'dot') {
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" />`;
+      }
+      if (type === 'square') {
+        return `<rect x="${(cx - r).toFixed(1)}" y="${(cy - r).toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" fill="${color}" rx="1.5" />`;
+      }
+      if (type === 'plus') {
+        return `<path d="M${(cx - r).toFixed(1)},${cy.toFixed(1)} H${(cx + r).toFixed(1)} M${cx.toFixed(1)},${(cy - r).toFixed(1)} V${(cy + r).toFixed(1)}" stroke="${color}" stroke-width="${sw.toFixed(1)}" stroke-linecap="square" />`;
+      }
+      if (type === 'diagonal') {
+        return `<line x1="${(cx - r).toFixed(1)}" y1="${(cy + r).toFixed(1)}" x2="${(cx + r).toFixed(1)}" y2="${(cy - r).toFixed(1)}" stroke="${color}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" />`;
+      }
+      if (type === 'concentric') {
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${(sw * 0.7).toFixed(1)}" /><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.36).toFixed(1)}" fill="${color}" />`;
+      }
+      // target
+      return `<rect x="${(cx - r).toFixed(1)}" y="${(cy - r).toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${(sw * 0.55).toFixed(1)}" /><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * 0.38).toFixed(1)}" fill="${color}" />`;
+    }
+
+    function buildSvg() {
+      const cols = Number(document.getElementById('cols').value);
+      const scale = Number(document.getElementById('symScale').value);
+      const cutoff = Number(document.getElementById('cutoff').value);
+      const type = document.getElementById('symbolType').value;
+      const fg = document.getElementById('fgColor').value;
+      const bg = document.getElementById('bgColor').value;
+      const transparent = document.getElementById('transparentBg').checked;
+      const invert = document.getElementById('invertLum').checked;
+
+      const rows = Math.max(6, Math.round(cols * (srcH / srcW)));
+      const cellW = srcW / cols;
+      const cellH = srcH / rows;
+      const ctx = srcCanvas.getContext('2d', { willReadFrequently: true });
+      const data = ctx.getImageData(0, 0, srcW, srcH).data;
+
+      const glyphs = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const sx = Math.min(srcW - 1, Math.floor((c + 0.5) * cellW));
+          const sy = Math.min(srcH - 1, Math.floor((r + 0.5) * cellH));
+          const idx = (sy * srcW + sx) * 4;
+          let lum = (0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2]) / 255;
+          if (invert) lum = 1 - lum;
+          if (lum < cutoff) continue;
+
+          const norm = (lum - cutoff) / Math.max(0.01, 1 - cutoff);
+          const size = Math.min(cellW, cellH) * scale * norm;
+          if (size < 1.2) continue;
+
+          glyphs.push(glyphFor(type, (c + 0.5) * cellW, (r + 0.5) * cellH, size, fg));
+        }
+      }
+
+      const bgRect = transparent ? '' : `<rect width="${srcW}" height="${srcH}" fill="${bg}" />`;
+      return {
+        w: srcW, h: srcH,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${srcW} ${srcH}" width="${srcW}" height="${srcH}">\n  ${bgRect}\n  ${glyphs.join('\n  ')}\n</svg>`,
+      };
+    }
+
+    function render() {
+      const { w, h, svg } = buildSvg();
+      const preview = document.getElementById('preview');
+      preview.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const s = Math.min(640 / w, 640 / h);
+      preview.setAttribute('width', Math.round(w * s));
+      preview.setAttribute('height', Math.round(h * s));
+      preview.innerHTML = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+
+      document.getElementById('colsVal').textContent = document.getElementById('cols').value;
+      document.getElementById('scaleVal').textContent = document.getElementById('symScale').value;
+      document.getElementById('cutVal').textContent = document.getElementById('cutoff').value;
+    }
+
+    function downloadBlob(blob, name) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, 1000 / img.width);
+        srcW = Math.round(img.width * s);
+        srcH = Math.round(img.height * s);
+        srcCanvas.width = srcW; srcCanvas.height = srcH;
+        srcCanvas.getContext('2d').drawImage(img, 0, 0, srcW, srcH);
+        render();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    document.getElementById('btnDemo').addEventListener('click', createDemoSpecimen);
+    ['symbolType', 'cols', 'symScale', 'cutoff', 'fgColor', 'bgColor', 'transparentBg', 'invertLum']
+      .forEach((id) => document.getElementById(id).addEventListener('input', render));
+
+    document.getElementById('expSvg').addEventListener('click', () => {
+      const { svg } = buildSvg();
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'symbol-halftone.svg');
+    });
+
+    document.getElementById('expPng').addEventListener('click', () => {
+      const { w, h, svg } = buildSvg();
+      const img = new Image();
+      const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0);
+        c.toBlob((blob) => downloadBlob(blob, 'symbol-halftone.png'));
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    });
+
+    createDemoSpecimen();
+  </script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELVTD Asset Forge — Trace Lines</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --panel: #ffffff;
+      --ink: #171717;
+      --muted: #666666;
+      --border: #dfddd5;
+      --accent: #171717;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 100vh;
+    }
+    aside {
+      border-right: 1px solid var(--border);
+      background: var(--panel);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    h1 { font-size: 16px; margin: 0; letter-spacing: -0.01em; }
+    .sub { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+    .group { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    label { font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    input[type="text"], input[type="number"], select {
+      width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff;
+    }
+    input[type="range"] { width: 100%; }
+    .row { display: flex; gap: 8px; }
+    button {
+      padding: 8px 12px; border-radius: 7px; border: 1px solid var(--border);
+      background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button:hover { opacity: 0.9; }
+    main {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px; position: relative; overflow: auto;
+    }
+    .stage {
+      background: repeating-conic-gradient(#eae8e0 0% 25%, #f5f4ef 0% 50%) 50% / 16px 16px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+    }
+    canvas { display: block; max-width: 100%; max-height: 78vh; cursor: crosshair; border-radius: 6px; }
+    .box-list { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
+    .box-item { display: flex; gap: 6px; align-items: center; }
+    .box-item input { flex: 1; font-family: ui-monospace, monospace; font-size: 12px; }
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      aside { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>trace. — Image Tracking Studio</h1>
+      <p class="sub">Upload an image or draw drag-boxes on the built-in specimen. Export crisp SVG or PNG overlays.</p>
+    </div>
+
+    <div class="group">
+      <label>Source Image <input id="fileInput" type="file" accept="image/*" style="width:auto;border:none;padding:0;" /></label>
+      <div class="row">
+        <button id="btnDemo" type="button" style="flex:1;">Reset Demo</button>
+        <button id="btnDetect" type="button" style="flex:1;">Auto-Detect</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <label>Overlay Style
+        <select id="styleMode" style="width:155px;">
+          <option value="tracking-boxes">Tracking Boxes</option>
+          <option value="brackets">Corner Brackets</option>
+          <option value="crosshairs">Crosshairs</option>
+        </select>
+      </label>
+      <label>Stroke Color <input id="strokeColor" type="color" value="#f5f5f5" /></label>
+      <label>Accent Dot <input id="accentColor" type="color" value="#38bdf8" /></label>
+      <label>Line Width <span id="lwVal">1.5</span></label>
+      <input id="lineWidth" type="range" min="1" max="5" step="0.5" value="1.5" />
+      <label><input id="connectBoxes" type="checkbox" checked /> Connect Node Network</label>
+    </div>
+
+    <div class="group">
+      <label>Tracking Boxes <button id="btnClear" type="button">Clear</button></label>
+      <div id="boxList" class="box-list"></div>
+    </div>
+
+    <div class="group">
+      <button id="expComposite" class="primary" type="button">Export Composite PNG</button>
+      <div class="row">
+        <button id="expTransparent" type="button" style="flex:1;">Overlay PNG</button>
+        <button id="expSvg" type="button" style="flex:1;">Export SVG</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="stage">
+      <canvas id="canvas" width="900" height="600"></canvas>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const state = {
+      imgCanvas: document.createElement('canvas'),
+      boxes: [
+        { x: 0.14, y: 0.16, w: 0.24, h: 0.30, label: 'NODE_01' },
+        { x: 0.45, y: 0.24, w: 0.28, h: 0.38, label: 'FOCAL_SUBJECT' },
+        { x: 0.68, y: 0.66, w: 0.20, h: 0.22, label: 'SIGNAL_LOCK' }
+      ],
+      dragStart: null,
+      dragCurrent: null,
+    };
+
+    function createDemoImage() {
+      const w = 900, h = 600;
+      state.imgCanvas.width = w;
+      state.imgCanvas.height = h;
+      const ictx = state.imgCanvas.getContext('2d');
+
+      const grad = ictx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(0.55, '#1e293b');
+      grad.addColorStop(1, '#334155');
+      ictx.fillStyle = grad;
+      ictx.fillRect(0, 0, w, h);
+
+      // Subtle architectural grid
+      ictx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ictx.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) { ictx.beginPath(); ictx.moveTo(x, 0); ictx.lineTo(x, h); ictx.stroke(); }
+      for (let y = 0; y < h; y += 40) { ictx.beginPath(); ictx.moveTo(0, y); ictx.lineTo(w, y); ictx.stroke(); }
+
+      // High-contrast geometric sculptural forms
+      const orb = ictx.createRadialGradient(510, 260, 12, 530, 280, 150);
+      orb.addColorStop(0, '#f8fafc');
+      orb.addColorStop(0.45, '#64748b');
+      orb.addColorStop(1, '#0f172a');
+      ictx.fillStyle = orb;
+      ictx.beginPath();
+      ictx.arc(530, 280, 130, 0, Math.PI * 2);
+      ictx.fill();
+
+      ictx.fillStyle = '#e2e8f0';
+      ictx.fillRect(150, 120, 160, 140);
+      ictx.fillStyle = '#020617';
+      ictx.fillRect(180, 150, 100, 80);
+
+      ictx.strokeStyle = '#38bdf8';
+      ictx.lineWidth = 3;
+      ictx.strokeRect(640, 415, 130, 100);
+
+      canvas.width = w;
+      canvas.height = h;
+      render();
+    }
+
+    function autoDetectBoxes() {
+      const w = state.imgCanvas.width;
+      const h = state.imgCanvas.height;
+      const ictx = state.imgCanvas.getContext('2d', { willReadFrequently: true });
+      const data = ictx.getImageData(0, 0, w, h).data;
+
+      const cols = 12, rows = 8;
+      const cw = w / cols, ch = h / rows;
+      const scored = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          let sum = 0, sq = 0, count = 0;
+          const x0 = Math.floor(c * cw), y0 = Math.floor(r * ch);
+          for (let y = y0; y < y0 + ch; y += 4) {
+            for (let x = x0; x < x0 + cw; x += 4) {
+              const i = (y * w + x) * 4;
+              const lum = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+              sum += lum; sq += lum * lum; count++;
+            }
+          }
+          const mean = sum / Math.max(1, count);
+          const variance = sq / Math.max(1, count) - mean * mean;
+          scored.push({ c, r, variance });
+        }
+      }
+      scored.sort((a, b) => b.variance - a.variance);
+      const picked = [];
+      for (const cell of scored) {
+        if (picked.length >= 4) break;
+        const tooClose = picked.some((p) => Math.abs(p.c - cell.c) < 2 && Math.abs(p.r - cell.r) < 2);
+        if (!tooClose) picked.push(cell);
+      }
+      state.boxes = picked.map((cell, idx) => ({
+        x: Math.max(0.04, cell.c / cols - 0.03),
+        y: Math.max(0.04, cell.r / rows - 0.03),
+        w: 0.19,
+        h: 0.22,
+        label: `REGION_0${idx + 1}`,
+      }));
+      syncBoxList();
+      render();
+    }
+
+    function drawOverlay(targetCtx, w, h) {
+      const styleMode = document.getElementById('styleMode').value;
+      const stroke = document.getElementById('strokeColor').value;
+      const accent = document.getElementById('accentColor').value;
+      const lw = Number(document.getElementById('lineWidth').value);
+      const connect = document.getElementById('connectBoxes').checked;
+
+      targetCtx.save();
+      targetCtx.lineWidth = lw;
+      targetCtx.font = '600 12px ui-monospace, monospace';
+
+      const centers = state.boxes.map((b) => ({
+        cx: (b.x + b.w / 2) * w,
+        cy: (b.y + b.h / 2) * h,
+      }));
+
+      if (connect && centers.length > 1) {
+        targetCtx.strokeStyle = stroke;
+        targetCtx.globalAlpha = 0.72;
+        targetCtx.setLineDash([4, 4]);
+        targetCtx.beginPath();
+        centers.forEach((pt, idx) => {
+          if (idx === 0) targetCtx.moveTo(pt.cx, pt.cy);
+          else targetCtx.lineTo(pt.cx, pt.cy);
+        });
+        targetCtx.stroke();
+        targetCtx.setLineDash([]);
+        targetCtx.globalAlpha = 1;
+      }
+
+      state.boxes.forEach((b, idx) => {
+        const x = b.x * w, y = b.y * h, bw = b.w * w, bh = b.h * h;
+        targetCtx.strokeStyle = stroke;
+        if (styleMode === 'tracking-boxes') {
+          targetCtx.strokeRect(x, y, bw, bh);
+        } else if (styleMode === 'brackets') {
+          const arm = Math.min(20, bw * 0.25, bh * 0.25);
+          targetCtx.beginPath();
+          // TL
+          targetCtx.moveTo(x, y + arm); targetCtx.lineTo(x, y); targetCtx.lineTo(x + arm, y);
+          // TR
+          targetCtx.moveTo(x + bw - arm, y); targetCtx.lineTo(x + bw, y); targetCtx.lineTo(x + bw, y + arm);
+          // BR
+          targetCtx.moveTo(x + bw, y + bh - arm); targetCtx.lineTo(x + bw, y + bh); targetCtx.lineTo(x + bw - arm, y + bh);
+          // BL
+          targetCtx.moveTo(x + arm, y + bh); targetCtx.lineTo(x, y + bh); targetCtx.lineTo(x, y + bh - arm);
+          targetCtx.stroke();
+        } else if (styleMode === 'crosshairs') {
+          const cx = x + bw / 2, cy = y + bh / 2;
+          targetCtx.strokeRect(x, y, bw, bh);
+          targetCtx.beginPath();
+          targetCtx.moveTo(cx - 10, cy); targetCtx.lineTo(cx + 10, cy);
+          targetCtx.moveTo(cx, cy - 10); targetCtx.lineTo(cx, cy + 10);
+          targetCtx.stroke();
+        }
+
+        // Center node
+        targetCtx.fillStyle = accent;
+        targetCtx.beginPath();
+        targetCtx.arc(centers[idx].cx, centers[idx].cy, 4, 0, Math.PI * 2);
+        targetCtx.fill();
+
+        // Label badge
+        const text = `${b.label || 'BOX'} [${Math.round(bw)}×${Math.round(bh)}]`;
+        const tw = targetCtx.measureText(text).width + 12;
+        const ly = Math.max(20, y - 4);
+        targetCtx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        targetCtx.fillRect(x, ly - 18, tw, 18);
+        targetCtx.fillStyle = stroke;
+        targetCtx.fillText(text, x + 6, ly - 5);
+      });
+
+      if (state.dragStart && state.dragCurrent) {
+        const dx = Math.min(state.dragStart.x, state.dragCurrent.x) * w;
+        const dy = Math.min(state.dragStart.y, state.dragCurrent.y) * h;
+        const dw = Math.abs(state.dragCurrent.x - state.dragStart.x) * w;
+        const dh = Math.abs(state.dragCurrent.y - state.dragStart.y) * h;
+        targetCtx.strokeStyle = accent;
+        targetCtx.setLineDash([6, 4]);
+        targetCtx.strokeRect(dx, dy, dw, dh);
+      }
+      targetCtx.restore();
+    }
+
+    function render() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(state.imgCanvas, 0, 0, w, h);
+      drawOverlay(ctx, w, h);
+    }
+
+    function syncBoxList() {
+      const list = document.getElementById('boxList');
+      list.innerHTML = '';
+      state.boxes.forEach((b, i) => {
+        const row = document.createElement('div');
+        row.className = 'box-item';
+        const input = document.createElement('input');
+        input.value = b.label;
+        input.addEventListener('input', () => { b.label = input.value; render(); });
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = '×';
+        del.addEventListener('click', () => {
+          state.boxes.splice(i, 1);
+          syncBoxList();
+          render();
+        });
+        row.appendChild(input);
+        row.appendChild(del);
+        list.appendChild(row);
+      });
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      state.dragStart = {
+        x: (e.clientX - rect.left) / rect.width,
+        y: (e.clientY - rect.top) / rect.height,
+      };
+      state.dragCurrent = { ...state.dragStart };
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!state.dragStart) return;
+      const rect = canvas.getBoundingClientRect();
+      state.dragCurrent = {
+        x: Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)),
+        y: Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)),
+      };
+      render();
+    });
+
+    canvas.addEventListener('pointerup', () => {
+      if (!state.dragStart || !state.dragCurrent) return;
+      const x = Math.min(state.dragStart.x, state.dragCurrent.x);
+      const y = Math.min(state.dragStart.y, state.dragCurrent.y);
+      const w = Math.abs(state.dragCurrent.x - state.dragStart.x);
+      const h = Math.abs(state.dragCurrent.y - state.dragStart.y);
+      if (w > 0.02 && h > 0.02) {
+        state.boxes.push({ x, y, w, h, label: `BOX_0${state.boxes.length + 1}` });
+        syncBoxList();
+      }
+      state.dragStart = null;
+      state.dragCurrent = null;
+      render();
+    });
+
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 1400 / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        state.imgCanvas.width = w;
+        state.imgCanvas.height = h;
+        state.imgCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        canvas.width = w;
+        canvas.height = h;
+        autoDetectBoxes();
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    document.getElementById('btnDemo').addEventListener('click', createDemoImage);
+    document.getElementById('btnDetect').addEventListener('click', autoDetectBoxes);
+    document.getElementById('btnClear').addEventListener('click', () => { state.boxes = []; syncBoxList(); render(); });
+    ['styleMode', 'strokeColor', 'accentColor', 'lineWidth', 'connectBoxes'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById('lwVal').textContent = document.getElementById('lineWidth').value;
+        render();
+      });
+    });
+
+    document.getElementById('expComposite').addEventListener('click', () => {
+      canvas.toBlob((blob) => downloadBlob(blob, 'trace-composite.png'));
+    });
+
+    document.getElementById('expTransparent').addEventListener('click', () => {
+      const ov = document.createElement('canvas');
+      ov.width = canvas.width;
+      ov.height = canvas.height;
+      drawOverlay(ov.getContext('2d'), ov.width, ov.height);
+      ov.toBlob((blob) => downloadBlob(blob, 'trace-overlay.png'));
+    });
+
+    document.getElementById('expSvg').addEventListener('click', () => {
+      const w = canvas.width, h = canvas.height;
+      const stroke = document.getElementById('strokeColor').value;
+      const accent = document.getElementById('accentColor').value;
+      const lw = Number(document.getElementById('lineWidth').value);
+      const connect = document.getElementById('connectBoxes').checked;
+      const centers = state.boxes.map((b) => ({ cx: (b.x + b.w / 2) * w, cy: (b.y + b.h / 2) * h }));
+
+      const parts = [];
+      if (connect && centers.length > 1) {
+        const pts = centers.map((c) => `${c.cx.toFixed(1)},${c.cy.toFixed(1)}`).join(' ');
+        parts.push(`<polyline fill="none" stroke="${stroke}" stroke-opacity="0.72" stroke-width="${lw}" stroke-dasharray="4 4" points="${pts}" />`);
+      }
+      state.boxes.forEach((b, idx) => {
+        const x = (b.x * w).toFixed(1), y = (b.y * h).toFixed(1);
+        const bw = (b.w * w).toFixed(1), bh = (b.h * h).toFixed(1);
+        parts.push(`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="none" stroke="${stroke}" stroke-width="${lw}" />`);
+        parts.push(`<circle cx="${centers[idx].cx.toFixed(1)}" cy="${centers[idx].cy.toFixed(1)}" r="4" fill="${accent}" />`);
+        parts.push(`<text x="${Number(x) + 4}" y="${Math.max(14, Number(y) - 6)}" fill="${stroke}" font-family="ui-monospace, monospace" font-size="12" font-weight="600">${b.label}</text>`);
+      });
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">\n  ${parts.join('\n  ')}\n</svg>`;
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), 'trace-overlay.svg');
+    });
+
+    syncBoxList();
+    createDemoImage();
+  </script>
+</body>
+</html>

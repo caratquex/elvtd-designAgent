@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --surface-base: oklch(0.985 0.004 85);
+  --surface-elevated: oklch(0.955 0.008 85);
+  --surface-contrast: oklch(0.165 0.014 255);
+  --ink-primary: oklch(0.18 0.015 255);
+  --ink-muted: oklch(0.46 0.012 255);
+  --accent-primary: oklch(0.56 0.16 250);
+  --border-subtle: oklch(0.88 0.008 85);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--surface-base);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.elvtd-rhythm-overlay [data-rhythm] {
+  position: relative;
+  outline: 1px dashed oklch(0.56 0.16 250 / 0.45);
+  outline-offset: -4px;
+}
+
+.elvtd-rhythm-overlay [data-rhythm]::before {
+  content: attr(data-rhythm) " · " attr(data-layout);
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 40;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  background: oklch(0.165 0.014 255 / 0.88);
+  color: oklch(0.985 0.004 85);
+  pointer-events: none;
+}

@@ -1,0 +1,45 @@
+{
+  "project": "{{PROJECT_NAME}}",
+  "entryMode": "adaptive",
+  "targetAudience": "",
+  "coreGoal": "",
+  "aestheticReferences": [
+    {
+      "source": "e.g., Godly / Cosmos / Are.na / Dribbble / Screenshot / Live URL",
+      "url": "",
+      "screenshotPath": "",
+      "notes": "",
+      "extractedDNA": {
+        "colorMood": "",
+        "typographyMood": "",
+        "surfaceTreatment": "",
+        "graphicMotifs": []
+      }
+    }
+  ],
+  "usabilityReferences": [
+    {
+      "source": "e.g., Mobbin / Awwwards / Refero / Live SaaS App / Screenshot",
+      "url": "",
+      "screenshotPath": "",
+      "notes": "",
+      "extractedPatterns": {
+        "informationArchitecture": "",
+        "navigationModel": "",
+        "conversionFlow": "",
+        "interactionDetails": []
+      }
+    }
+  ],
+  "figma": {
+    "enabled": false,
+    "tier": "community-bridge-or-cached-official",
+    "fileUrl": "",
+    "nodeIds": [],
+    "cacheDir": ".design-agent/figma-cache"
+  },
+  "optionalAssetForge": {
+    "enabled": false,
+    "toolsUsed": []
+  }
+}
