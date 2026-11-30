@@ -1,6 +1,6 @@
 # Bidirectional Figma MCP Setup (Starter-Safe Guide)
 
-`elvtd-design-agent` works seamlessly across **3 tiers** depending on your Figma plan and tooling.
+`elvtd` works seamlessly across **3 tiers** depending on your Figma plan and tooling.
 
 ---
 
@@ -55,10 +55,10 @@ Already configured in many environments (`~/.gemini/config/mcp_config.json`, Cla
 - **Important caveat:** Quota follows the **plan that owns the Figma file**, not just your seat—a Dev/Full seat reading a file inside a Starter Drafts folder still hits the 20/month Starter limit.
 - **Professional / Organization Dev or Full seat:** 200 calls/day.
 
-### How `elvtd-design-agent` Protects Your Quota
+### How `elvtd` Protects Your Quota
 1. Every official read (`get_design_context`, `get_variable_defs`) is immediately cached to `.design-agent/figma-cache/<fileKey>-<nodeId>.json`.
 2. The agent checks the cache first and **never re-reads the same unchanged frame twice**.
-3. Before calling `generate_figma_design` (*Code to Canvas*), always point at the clean capture URL (`?clean=1`) so the sandbox `DevBar` is hidden.
+3. Before calling `generate_figma_design` (*Code to Canvas*), always hide any dev/route toolbars (`?clean=1` or clean preview route).
 4. Pushes only happen **on demand** when you explicitly ask (never automatically).
 
 ---

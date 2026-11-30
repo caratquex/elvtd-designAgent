@@ -1,16 +1,11 @@
 # Repository Contributor Guide (`elvtd-designAgent`)
 
-This repository is the **source package** for the portable `elvtd-design-agent` skill pack (`skills/elvtd-design-agent/` + optional `skills/elvtd-asset-forge/`), not a target web application workspace.
+This repository distributes the portable **`elvtd`** pure-Markdown design skill (`skills/elvtd/`), standalone browser graphic utilities (`tools/`), and Figma MCP documentation (`docs/`).
 
-## Architecture & Conventions
+## Conventions
 
-- **Zero runtime npm dependencies**: Every script under `skills/elvtd-design-agent/scripts/` and `bin/install.mjs` must run on pure Node.js `>=22.0.0` ESM using built-in modules (`node:fs`, `node:path`, `node:os`, `node:http`, `node:child_process`, native `WebSocket`, native `fetch`).
-- **Self-contained skill folders**: Keep `data/`, `scripts/`, `references/`, `agents/`, and `templates/` inside `skills/elvtd-design-agent/` (and `tools/` inside `skills/elvtd-asset-forge/`) so copying the skill folder into any external repository via `bin/install.mjs` or `npx skills add` works completely standalone.
-- **Design-native terminology**: Always use **Page Rhythm (Visual Cadence)** terminology with roles `opening`, `focal`, `supporting`, `contrast-break`, `closer` across all skills, data, templates, and docs.
-- **Strict defaults with explicit `DESIGN.md` overrides**: Typography, OKLCH gradient contrast, and anti-slop checks fail strictly unless the target repository's `DESIGN.md` explicitly declares an entry under `## Overrides`.
-- **Self-clean templates**: `skills/elvtd-design-agent/templates/sandbox/` must itself pass `check-all.mjs` cleanly (no banned fonts, no `<4` weights, no flat-value gradients, no slop copy or consecutive rhythm duplication).
-
-## Verification Commands
-
-- `npm test` — runs validator, headless Edge/Chrome CDP grayscale audit, sandbox scaffold, and cross-agent installer tests.
-- `npm run check:self` — lists available curated font pairings and Page Rhythm cadences from `data/*.json`.
+- **Pure Markdown, zero bloat:** Keep `skills/elvtd/` strictly Markdown (`SKILL.md` + `phases/*.md`) with zero Node scripts, npm dependencies, or bundled project templates.
+- **Delegate, don't duplicate:** Rely on companion skills `impeccable` (anti-slop craft, critique, polish, hardening) and `web-design-guidelines` (a11y & UX audit) rather than re-writing overlapping rules inside `skills/elvtd/`.
+- **Design-native terminology:** Use **Page Rhythm (Visual Cadence)** with roles `opening`, `focal`, `supporting`, `contrast-break`, `closer`.
+- **Keep `tools/` outside `skills/`:** Standalone HTML generators live in `tools/` so `npx skills add` installs only the lean skill folder.
+- **Strict defaults with explicit `DESIGN.md` overrides:** `Inter`, `Geist`, `Instrument Serif`, and `Impact` stay rejected by default unless the user explicitly logs an exception under `## Overrides` in a target project's `DESIGN.md`.
