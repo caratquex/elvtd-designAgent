@@ -10,6 +10,11 @@ Verify structural hierarchy, tonal contrast, and craft before presenting work—
 2. **Typography & Rhythm Audit:**
    - Confirm zero banned defaults (`Inter`, `Geist`, `Instrument Serif`, `Impact`) unless explicitly listed under `## Overrides` in `DESIGN.md`.
    - Confirm Main typeface loads `>= 4` weights (`400/500/600/700`) and adjacent `<section>` tags don't repeat `data-rhythm` + `data-layout`.
+3. **Defaults Compliance (Unless Overridden in `DESIGN.md`):**
+   - **60/30/10 color balance** respected across base surface, secondary/ink, and accent.
+   - Zero redundant text, secondary tags, or eyebrows.
+   - Zero nested containers and minimal card/container usage (especially in the hero section).
+   - Zero unsolicited code-like wording or decorative punctuation (`//`, middle dot `·`, `-`).
 
 ## 2. Delegate Directly to Companion Skills
 

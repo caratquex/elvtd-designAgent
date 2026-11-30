@@ -15,13 +15,14 @@ Lock spatial structure, scannability, and visual weight transitions in neutral g
 ## 2. Layout Archetypes (`data-layout`)
 
 Rotate archetypes deliberately so adjacent sections feel paced rather than repetitive:
-`split-screen` · `centered` · `2-column` · `f-shape` · `asymmetrical` · `bento` · `editorial-full-bleed` · `sticky-scroll` · `ticker-strip` · `comparison-matrix`
+`split-screen`, `centered`, `2-column`, `f-shape`, `asymmetrical`, `bento`, `editorial-full-bleed`, `sticky-scroll`, `ticker-strip`, `comparison-matrix`
 
 ## 3. Cadence Rules
 
 1. Tag every `<section>` with `data-rhythm="..."` and `data-layout="..."`.
 2. **Never repeat identical adjacent `role + layout`**, and avoid stacking the same `data-layout` back-to-back.
 3. Include **at least one `contrast-break`** whenever a page has `>= 4` sections.
+4. Keep the **hero section open** with minimal containers and zero nested boxes.
 
 ## 4. Build in Target Stack
 

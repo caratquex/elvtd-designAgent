@@ -33,7 +33,11 @@ A lean, phase-based design router pairing ELVTD workflow discipline with **`impe
 
 ## Non-Negotiable ELVTD Guardrails
 
-- **Pre-build lock:** Never generate Hi-Fi directions until `DESIGN.md` locks the UI kit, typography, and OKLCH value strategy.
-- **Typography discipline:** Main typeface loads `>= 4` weights (`400/500/600/700`) paired with an expressive Display typeface. **Reject `Inter`, `Geist`, `Instrument Serif`, and `Impact`** unless the user explicitly logs an exception under `## Overrides` in `DESIGN.md`.
-- **OKLCH value transitions:** Every gradient and layered surface needs genuine light-to-dark brightness contrast (`OKLCH ΔL >= 0.20`), not flat-value neon pairs that flatten in grayscale.
+Default rules below apply strictly unless the user explicitly logs an exception under `## Overrides` in `DESIGN.md`:
+
+- **Pre-build lock:** Never generate Hi-Fi directions until `DESIGN.md` locks the UI kit, typography, and color/value strategy.
+- **Typography discipline:** Main typeface loads `>= 4` weights (`400/500/600/700`) paired with an expressive Display typeface. **Reject `Inter`, `Geist`, `Instrument Serif`, and `Impact`** unless overridden by user request.
+- **Color discipline (60/30/10 + OKLCH value):** Allocate color with the **60/30/10 rule** (60% dominant base surface, 30% secondary surface/structural ink, 10% deliberate accent) and keep genuine light-to-dark brightness contrast on gradients and layered surfaces (`OKLCH ΔL >= 0.20`).
+- **Restraint on copy & containers:** Zero redundant text, secondary tags, or eyebrows—let the layout do the explaining. Never nest containers inside containers, and minimize containers/cards overall (especially in the hero section).
+- **No unsolicited code-like wording:** Avoid code-like decorative text or separators (`//`, middle dot `·`, leading `-`) in UI headings, labels, and copy unless the user explicitly asks for that aesthetic.
 - **Delegate, don't duplicate:** Hand off anti-slop distilling, UX critique, micro-polish, motion, and accessibility checks directly to **`impeccable`** and **`web-design-guidelines`** (if absent, tell the user: `npx skills add pbakaus/impeccable -g` and `npx skills add vercel-labs/agent-skills -s web-design-guidelines -g`).

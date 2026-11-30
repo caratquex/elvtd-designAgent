@@ -22,7 +22,9 @@ Pre-load any shared fonts in root layout/HTML before parallel generation so dire
 ## 3. Execution Standards
 
 - Build **real working interactivity** (tabs, toggles, previews, state transitions)—never dead boxes.
-- Strip redundant eyebrow pills/badges (`POWERED BY AI`, `INTRODUCING`)—let layout and crisp hierarchy speak.
-- Keep gradients high-contrast in OKLCH lightness (`ΔL >= 0.20`).
+- Follow the **60/30/10 color rule** and keep gradients high-contrast in OKLCH lightness (`ΔL >= 0.20`).
+- Strip redundant text, secondary tags, and eyebrows—let layout and crisp hierarchy speak.
+- Never nest containers inside containers, and minimize card/container framing—especially in the hero section.
+- Avoid code-like aesthetic text or punctuation (`//`, middle dot `·`, `-`) unless explicitly requested by the user.
 
 **Next step:** Automatically run **Phase 4 (`review`)** before presenting final directions to the user.

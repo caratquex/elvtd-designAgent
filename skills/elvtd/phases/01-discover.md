@@ -22,7 +22,14 @@ Strict defaults: **Main typeface requires `>= 4` weights (`400, 500, 600, 700`)*
 | `fintech-trust` | Manrope | Newsreader | IBM Plex Mono |
 | `playful-consumer` | Outfit | Bricolage Grotesque | — |
 
-## 3. Write & Lock `DESIGN.md`
+## 3. Default System Guardrails (Strict Unless User Requests Otherwise)
+
+- **60/30/10 Color Ratio:** 60% dominant base surface, 30% secondary surface and structural ink, 10% deliberate accent—paired with clear OKLCH light-to-dark value contrast (`ΔL >= 0.20`).
+- **Zero Redundant Copy / Eyebrows:** Cut filler sub-tags, secondary tags, and eyebrow chips; let typography scale and layout hierarchy explain the product.
+- **Minimal Containers & Zero Nesting:** Avoid container-inside-container nesting and minimize card/box framing overall, especially keeping the **hero section** open and breathable.
+- **Natural Copy (No Unsolicited Code Aesthetics):** Do not use code-style decorative punctuation or wording (`//`, middle dot `·`, `-` prefixes) in headings, badges, or copy unless explicitly requested by the user.
+
+## 4. Write & Lock `DESIGN.md`
 
 Create `DESIGN.md` in the project root (using the repo's existing framework/UI kit):
 
@@ -31,7 +38,8 @@ Create `DESIGN.md` in the project root (using the repo's existing framework/UI k
 - **UI Kit:** shadcn/ui | daisyUI | Material 3 | iOS HIG | custom
 - **Main Typeface:** <Family> (weights: 400, 500, 600, 700)
 - **Display Typeface:** <Family>
-- **Value Strategy (OKLCH):** Base `oklch(...)` · Elevated `oklch(...)` · Contrast Break `oklch(...)` · Gradients `ΔL >= 0.20`
+- **Color System (60/30/10 + OKLCH):** 60% Base `oklch(...)`, 30% Secondary/Ink `oklch(...)`, 10% Accent `oklch(...)` (Gradients `ΔL >= 0.20`)
+- **Surface & Copy Rules:** Minimal containers/cards (especially in hero), zero nested containers, zero redundant tags/eyebrows, natural copy (no `//`, `·`, or `-` code-like decoration unless requested).
 - **Aesthetic DNA:** <3-5 concrete traits from aesthetic refs>
 - **Usability Model:** <IA + flow traits from usability refs>
 
