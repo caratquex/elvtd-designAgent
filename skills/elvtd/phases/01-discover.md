@@ -1,6 +1,6 @@
 # Phase 1 — Discover & System Lock
 
-Establish references, typography, and `DESIGN.md` constraints adhering to **Shared System Defaults** in [`SKILL.md`](../SKILL.md).
+Expand creative direction across references, typography, and color/value mood before locking `DESIGN.md` per **Shared System Defaults** in [`SKILL.md`](../SKILL.md).
 
 ## Steps
 
@@ -9,16 +9,8 @@ Establish references, typography, and `DESIGN.md` constraints adhering to **Shar
    - **Usability** *(IA, navigation ergonomics, scannability, interactive flows)*: Mobbin, Refero, Awwwards, live apps, docs, or Figma flows.
    - Ask the user for screenshots if any link hits a login wall; propose 2–3 Aesthetic + Usability directions first when no references are given.
 
-2. **Select Curated Typography:** Pick a pairing whose Main typeface supports `>= 4` weights (`400`, `500`, `600`, `700`) plus a distinct Display voice:
-
-   | Mood | Main (`>= 4` weights) | Display | Optional Accent |
-   |---|---|---|---|
-   | `ai-human` | Plus Jakarta Sans | Hedvig Letters Serif | Doto |
-   | `editorial-warm` | DM Sans | Fraunces | IBM Plex Mono |
-   | `technical-minimal` | IBM Plex Sans | Space Grotesk | JetBrains Mono |
-   | `studio-swiss` | Work Sans | Syne | Space Mono |
-   | `fintech-trust` | Manrope | Newsreader | IBM Plex Mono |
-   | `playful-consumer` | Outfit | Bricolage Grotesque | — |
+2. **Explore Typography Freely:** Propose 2–3 fresh, brief-specific pairings drawn freely from Google Fonts, Fontshare, independent foundries, or user brand fonts so type expands the project's identity rather than recycling a fixed preset. Enforce only the `SKILL.md` baseline (Main typeface with `>= 4` weights `400`, `500`, `600`, `700` plus a distinct Display voice; avoid banned defaults unless overridden).
+   - *Reference examples only (never treat as a closed list):* `Plus Jakarta Sans` + `Hedvig Letters Serif` + `Doto`, `DM Sans` + `Fraunces`, `IBM Plex Sans` + `Space Grotesk`, `Work Sans` + `Syne`, `Manrope` + `Newsreader`, `Outfit` + `Bricolage Grotesque`.
 
 3. **Write Root `DESIGN.md`:** Anchor on the project's chosen UI kit (`shadcn/ui`, `daisyUI`, `Material 3`, `iOS HIG`, or existing repo kit):
 
