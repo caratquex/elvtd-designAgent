@@ -1,22 +1,19 @@
-# Phase 2 — Page Rhythm & Grayscale Wireframe
+# Phase 2 — Simple Multi-Layout Wireframes (Page Rhythm)
 
-Lock spatial hierarchy and pacing in neutral grayscale before introducing color.
+Lock spatial structure and pacing using bare-bones grayscale wireframes before exploring Hi-Fi color.
 
-## Page Rhythm Reference
+## Page Rhythm & Core Layouts
 
-| Role (`data-rhythm`) | Weight | Density | Job |
-|---|---|---|---|
-| `opening` | 5 / 5 | Low–Med | Immediate clarity, primary visual centerpiece, clear action |
-| `focal` | 5 / 5 | Medium | Flagship interactive showcase, workflow, or key proof |
-| `supporting` | 3 / 5 | Med–High | Scannable capabilities, specs, architecture, or pricing |
-| `contrast-break` | 2 / 5 | Low | Surface inversion, metric strip, or manifesto pause to reset focus |
-| `closer` | 4 / 5 | Low | Decisive final action and grounded footer |
-
-**Layout Archetypes (`data-layout`):** `split-screen`, `centered`, `2-column`, `f-shape`, `asymmetrical`, `bento`, `editorial-full-bleed`, `sticky-scroll`, `ticker-strip`, `comparison-matrix`.
+- **Roles (`data-rhythm`):** `opening` (immediate clarity and main visual), `focal` (flagship showcase or proof), `supporting` (scannable capabilities or specs), `contrast-break` (tonal inversion or whitespace pause), `closer` (final CTA unified with footer).
+- **5 Core Layouts (`data-layout`):** `centered`, `2-column`, `f-shape`, `split-screen`, `asymmetrical` *(plus full-bleed stage when flagship photography/product anchors the hero)*.
 
 ## Steps
 
-1. **Sequence the Cadence:** Assign each section a `data-rhythm` role and `data-layout` archetype. Rotate layouts so consecutive sections never repeat `role + layout` or stack identical layouts back-to-back, and place at least one `contrast-break` on pages with `>= 4` sections.
-2. **Build Grayscale Wireframe:** Render directly inside the project's existing stack (`neutral-50` to `neutral-900`), keeping the hero section open per **Shared System Defaults** in [`SKILL.md`](../SKILL.md).
+1. **Keep Wireframes Bare-Bones:** Render plain neutral blocks (`neutral-50` to `neutral-900`) with real or draft headlines, one-line copy slots, and simple labeled placeholder rectangles (`[Hero visual]`, `[Product demo]`)—unstyled typography, open hero canvas, zero icons, zero shadows, zero color, zero interactivity.
+2. **Build 3 Layout Versions:** Render three simple switchable wireframe variants inside the project stack so layout structures can be compared quickly:
+   - **Version A — Centered:** strong central axis and focused vertical cadence.
+   - **Version B — Split-Screen / 2-Column:** side-by-side copy and visual balance.
+   - **Version C — F-Shape / Asymmetrical:** left scan rail with staggered or offset visual weight.
+3. **Apply Cadence & Equal Edges:** Tag every `<section>` with `data-rhythm` and `data-layout`. Rotate archetypes so adjacent sections differ cleanly, include at least one `contrast-break` on `>= 4`-section pages, unify CTA + footer into one closing section, and keep one outer container width/gutter top to bottom per **Shared System Defaults** in [`SKILL.md`](../SKILL.md).
 
-**Done when:** Every `<section>` carries `data-rhythm` and `data-layout` with valid cadence, the grayscale wireframe renders cleanly in the target repo, and the user approves structure before skipping Lo-Fi into `explore`.
+**Done when:** 3 simple grayscale wireframe versions render cleanly with a lightweight switcher, every section obeys Page Rhythm cadence and equal outer edges, and the user picks 1 winning layout (or section mix) before moving to `explore`.
