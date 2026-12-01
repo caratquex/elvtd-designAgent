@@ -1,31 +1,22 @@
 # Phase 2 — Page Rhythm & Grayscale Wireframe
 
-Lock spatial structure, scannability, and visual weight transitions in neutral grayscale before introducing brand color.
+Lock spatial hierarchy and pacing in neutral grayscale before introducing color.
 
-## 1. Page Rhythm (Visual Cadence) Roles
+## Page Rhythm Reference
 
 | Role (`data-rhythm`) | Weight | Density | Job |
 |---|---|---|---|
-| `opening` | 5 / 5 | Low–Med | 5-second clarity, primary visual centerpiece, clear action. |
-| `focal` | 5 / 5 | Medium | Flagship interactive showcase, product workflow, or key proof. |
-| `supporting` | 3 / 5 | Med–High | Scannable features, architecture breakdown, specs, or pricing. |
-| `contrast-break` | 2 / 5 | Low | Surface inversion, metric strip, or manifesto pause to reset focus. |
-| `closer` | 4 / 5 | Low | Decisive final CTA + grounded footer. |
+| `opening` | 5 / 5 | Low–Med | Immediate clarity, primary visual centerpiece, clear action |
+| `focal` | 5 / 5 | Medium | Flagship interactive showcase, workflow, or key proof |
+| `supporting` | 3 / 5 | Med–High | Scannable capabilities, specs, architecture, or pricing |
+| `contrast-break` | 2 / 5 | Low | Surface inversion, metric strip, or manifesto pause to reset focus |
+| `closer` | 4 / 5 | Low | Decisive final action and grounded footer |
 
-## 2. Layout Archetypes (`data-layout`)
+**Layout Archetypes (`data-layout`):** `split-screen`, `centered`, `2-column`, `f-shape`, `asymmetrical`, `bento`, `editorial-full-bleed`, `sticky-scroll`, `ticker-strip`, `comparison-matrix`.
 
-Rotate archetypes deliberately so adjacent sections feel paced rather than repetitive:
-`split-screen`, `centered`, `2-column`, `f-shape`, `asymmetrical`, `bento`, `editorial-full-bleed`, `sticky-scroll`, `ticker-strip`, `comparison-matrix`
+## Steps
 
-## 3. Cadence Rules
+1. **Sequence the Cadence:** Assign each section a `data-rhythm` role and `data-layout` archetype. Rotate layouts so consecutive sections never repeat `role + layout` or stack identical layouts back-to-back, and place at least one `contrast-break` on pages with `>= 4` sections.
+2. **Build Grayscale Wireframe:** Render directly inside the project's existing stack (`neutral-50` to `neutral-900`), keeping the hero section open per **Shared System Defaults** in [`SKILL.md`](../SKILL.md).
 
-1. Tag every `<section>` with `data-rhythm="..."` and `data-layout="..."`.
-2. **Never repeat identical adjacent `role + layout`**, and avoid stacking the same `data-layout` back-to-back.
-3. Include **at least one `contrast-break`** whenever a page has `>= 4` sections.
-4. Keep the **hero section open** with minimal containers and zero nested boxes.
-
-## 4. Build in Target Stack
-
-Build a fast, clean **grayscale wireframe route/view** directly inside the user's project framework (`neutral-50`..`neutral-900`, zero decorative gradients, zero marketing fluff).
-
-**Next step:** Review the Page Rhythm with the user, then skip Lo-Fi completely and move to **Phase 3 (`explore`)**.
+**Done when:** Every `<section>` carries `data-rhythm` and `data-layout` with valid cadence, the grayscale wireframe renders cleanly in the target repo, and the user approves structure before skipping Lo-Fi into `explore`.
