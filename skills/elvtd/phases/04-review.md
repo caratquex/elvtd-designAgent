@@ -1,17 +1,21 @@
-# Phase 4 — Review (Layout, B&W Value & Impeccable Audit)
+# Phase 4 — Review (Blind Subagent Critic Loop & Companion Audit)
 
-Run unbiased verification before presenting directions—preferably inside a **fresh-context read-only critic subagent**.
+Building is not done until an **independent blind critic subagent** scores the rendered design **`9.0/10` or higher** against our ELVTD studio bar, followed by companion code/a11y verification.
 
-## Steps
+## Blind Critic Loop (Mandatory)
 
-1. **Viewport, Edge & B&W Audit:** Inspect renders across **Desktop (`1440`)**, **Tablet (`768`)**, and **Mobile (`390`)**, checking both color and grayscale (`filter: grayscale(100%)` or desaturated captures):
-   - **Hero & fold:** Hero fits the first screen cleanly at every width, mobile places text first, and no visual gets awkwardly sliced by the fold.
-   - **Equal edges & overflow:** Consistent outer container width from `header` to unified `footer`, uniform image aspect ratios per row, and zero `overflow-x`.
-   - **B&W value hierarchy:** Focal points, primary CTAs, surface tiers, and gradients (`OKLCH ΔL >= 0.20`) separate cleanly in grayscale.
-2. **System & Rhythm Check:** Verify every **Shared System Default** in [`SKILL.md`](../SKILL.md) (unless listed under `DESIGN.md` `## Overrides`) and confirm Page Rhythm sections have zero consecutive `role + layout` duplicates.
-3. **Delegate to Companion Skills:**
-   - Invoke **`impeccable`**: run `critique` (heuristic UX review), `distill` (strip excess prose/chrome so layout explains), and targeted steering (`polish`, `clarify`, `bolder`, `quieter`, `layout`, `typeset`) where needed.
-   - Invoke **`web-design-guidelines`**: audit semantic HTML, focus/keyboard states, contrast ratios, form labels, and responsive behavior (`file:line` fixes).
-4. **Fix Blocking Issues:** Apply fixes for every failed check and re-verify before presenting directions.
+1. **Capture Real Viewports + Grayscale:** Render the live design in a real browser (Playwright, preview/DevTools MCP, or `impeccable shot`) and save screenshots for iteration `N` (e.g., `.design-review/iter-N/`):
+   - **Desktop** (`1440x900`), **Tablet** (`768x1024`), **Mobile** (`390x844`), and a **B&W grayscale** capture (`filter: grayscale(100%)` or desaturated).
+2. **Spawn a Fresh Blind Critic Subagent:** Launch a brand-new subagent every iteration (strongest available vision-capable model) whose prompt contains **ONLY**:
+   - `Read <screenshot paths> — that is all you get: rendered screenshots only. No code, no implementation details, no earlier iterations or critiques.`
+   - **Objectivity Ladder (highest rung available):** If professional reference screenshots exist from Phase 1 (user-supplied Aesthetic/Usability inspiration), include those image paths and ask the critic to rank every design (references + candidate) by craft and taste. Otherwise use the studio-bar baseline alone.
+   - The canonical critic prompt **verbatim** from [`../CRITIC_PROMPT.md`](../CRITIC_PROMPT.md). Never edit it mid-project, append rationale, or mention the `9.0/10` threshold—the critic stays blind to the exit condition.
+3. **Apply Fixes & Steer:** When score `< 9.0/10`, fix every gap the critic flagged—guided by `DESIGN.md` (and the design seed for unconstrained choices), invoking **`impeccable`** (`distill`, `polish`, `clarify`, `bolder`, `quieter`, `layout`, `typeset`) when targeted craft steering helps. Verify all **Shared System Defaults** in [`SKILL.md`](../SKILL.md) (unless overridden in `DESIGN.md`) and zero consecutive `data-rhythm` + `data-layout` duplicates.
+4. **Repeat with Fresh Eyes:** Recapture screenshots (`iter-N+1`) and spawn a **new** fresh critic subagent until score `>= 9.0/10`.
+5. **Plateau Guard:** If the score fails to improve for **3 consecutive iterations**, or after **6 iterations total**, stop spinning and report the plateau plus the final critique to the user.
 
-**Done when:** Every direction passes `1440`/`768`/`390` fold and equal-edge checks, B&W value inspection, all `SKILL.md` defaults, `impeccable` critique/distill, and `web-design-guidelines` with blocking findings resolved and a concise direction comparison ready for the user.
+## Final Code & Accessibility Pass
+
+Once visual review passes `>= 9.0/10` (or hits plateau), run **`web-design-guidelines`** (semantic HTML, keyboard/focus states, contrast ratios, form labels, `file:line` fixes) and fix any blocking issues. Keep the seed, internal score threshold, and critic procedure silent when presenting clean results per `SKILL.md`.
+
+**Done when:** Every presented direction clears an independent blind critic score `>= 9.0/10` (or hits the plateau guard cleanly reported), passes every `SKILL.md` Shared System Default and `web-design-guidelines`, and a concise direction comparison is ready for the user.

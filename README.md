@@ -1,6 +1,6 @@
 # ELVTD (`elvtd`)
 
-A lean, pure-Markdown, **6-phase interactive design skill** for AI coding agents. Designed to complement **`impeccable`** (anti-slop craft & steering) and Vercel **`web-design-guidelines`** (accessibility & UX audit) without duplicating them.
+A lean, pure-Markdown, **6-phase interactive design skill** for AI coding agents. Combines **seeded creative direction**, **Page Rhythm** wireframing, **parallel Hi-Fi exploration**, and a **blind studio-bar subagent critic loop** while delegating craft steering and a11y directly to **`impeccable`** and Vercel **`web-design-guidelines`**.
 
 ---
 
@@ -22,10 +22,10 @@ Invoke **`$elvtd`** openly to have the agent inspect your project and ask **"Whi
 
 | Phase | Trigger | What It Does |
 |---|---|---|
-| **1. Discover** | `$elvtd discover` | Separates **Aesthetic** vs. **Usability** references (any site/screenshot/Figma) and locks **`DESIGN.md`** (UI kit, `>=4`-weight Main + Display typography, OKLCH value tiers). |
-| **2. Wireframe** | `$elvtd wireframe` | Structures pages via **Page Rhythm** (`opening`, `focal`, `supporting`, `contrast-break`, `closer`) and varied layout archetypes in grayscale first. |
-| **3. Explore** | `$elvtd explore` | Skips Lo-Fi and spawns **2–3 parallel subagents** to build genuinely distinct, interactive Hi-Fi directions. |
-| **4. Review** | `$elvtd review` | Verifies B&W / OKLCH gradient value contrast (`ΔL >= 0.20`), typography rules, and Page Rhythm, then delegates critique & distilling directly to **`impeccable`** and **`web-design-guidelines`**. |
+| **1. Discover** | `$elvtd discover` | Separates **Aesthetic** vs. **Usability** references, generates a random design seed to expand unconstrained palette/type/rhythm choices, and locks **`DESIGN.md`**. |
+| **2. Wireframe** | `$elvtd wireframe` | Builds **3 bare-bones grayscale wireframe versions** (**Centered**, **Split-Screen / 2-Column**, **F-Shape / Asymmetrical**) using **Page Rhythm** (`opening`, `focal`, `supporting`, `contrast-break`, `closer`) and equal outer edges. |
+| **3. Explore** | `$elvtd explore` | Skips Lo-Fi and spawns **2–3 parallel subagents** with distinct seeds to build genuinely differentiated, interactive Hi-Fi directions from the chosen wireframe. |
+| **4. Review** | `$elvtd review` | Captures `1440`/`768`/`390` + B&W screenshots and runs a **fresh-context blind critic subagent loop** ([`CRITIC_PROMPT.md`](./skills/elvtd/CRITIC_PROMPT.md)) until studio bar (`>= 9.0/10`) with plateau guard, paired with **`impeccable`** and **`web-design-guidelines`**. |
 | **5. Ship** | `$elvtd ship` | Locks the winning direction into reusable UI Kit primitives, production `DESIGN.md`, and continuous polish via **`impeccable`**. |
 | **6. Figma** | `$elvtd figma` | Standalone bidirectional Figma MCP sync at any phase (Starter-safe community bridge, cached official remote MCP, or graceful screenshot/direct fallback). |
 

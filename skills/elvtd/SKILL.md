@@ -1,15 +1,16 @@
 ---
 name: elvtd
 description: >-
-  Six-phase web UI workflow. Use when locking DESIGN.md (discover), planning
-  Page Rhythm wireframes (wireframe), building parallel Hi-Fi directions
-  (explore), running grayscale value and Impeccable audits (review), extracting
-  a UI kit (ship), or syncing frames via Figma MCP (figma).
+  Six-phase web UI workflow. Use when seeding creative direction and locking
+  DESIGN.md (discover), planning multi-layout Page Rhythm wireframes
+  (wireframe), building parallel Hi-Fi directions (explore), running a blind
+  subagent critic loop and Impeccable audit (review), extracting a UI kit
+  (ship), or syncing frames via Figma MCP (figma).
 ---
 
 # ELVTD
 
-Phase router for web apps and landing pages, delegating craft and accessibility to **`impeccable`** and **`web-design-guidelines`**.
+Phase router for web apps and landing pages, combining seeded creative direction, a blind studio-bar critic loop, and direct delegation to **`impeccable`** and **`web-design-guidelines`**.
 
 ## Phase Routing
 
@@ -18,10 +19,10 @@ Phase router for web apps and landing pages, delegating craft and accessibility 
 
 | Phase | Trigger | Focus | Guide |
 |---|---|---|---|
-| `1. discover` | `$elvtd discover` | Dual-track refs and `DESIGN.md` lock | [01-discover.md](./phases/01-discover.md) |
+| `1. discover` | `$elvtd discover` | Seeded direction, dual-track refs & `DESIGN.md` lock | [01-discover.md](./phases/01-discover.md) |
 | `2. wireframe` | `$elvtd wireframe` | Simple multi-layout grayscale wireframes (Page Rhythm) | [02-wireframe.md](./phases/02-wireframe.md) |
-| `3. explore` | `$elvtd explore` | Skip Lo-Fi into parallel Hi-Fi directions | [03-explore.md](./phases/03-explore.md) |
-| `4. review` | `$elvtd review` | B&W value check + `impeccable` & `web-design-guidelines` | [04-review.md](./phases/04-review.md) |
+| `3. explore` | `$elvtd explore` | Skip Lo-Fi into seeded parallel Hi-Fi directions | [03-explore.md](./phases/03-explore.md) |
+| `4. review` | `$elvtd review` | Blind subagent critic loop (B&W + `1440`/`768`/`390`) + `impeccable` & a11y | [04-review.md](./phases/04-review.md) |
 | `5. ship` | `$elvtd ship` | Lock winner into production UI kit | [05-ship.md](./phases/05-ship.md) |
 | `6. figma` | `$elvtd figma` | Starter-safe bidirectional Figma MCP sync | [06-figma.md](./phases/06-figma.md) |
 
@@ -36,4 +37,5 @@ Apply every rule below across all phases unless the user explicitly logs an exce
 - **Hero above the fold:** Frame the hero within the first viewport (`100svh`) across desktop (`1440`), tablet (`768`), and mobile (`390`)—H1 (`<= 3` lines), concise lead, max 2 actions, text first on mobile, and real product/subject visuals that end whole above the fold or bleed full-width cleanly.
 - **Open canvas & flat hierarchy:** Render hero content directly on the open canvas with minimal card framing and single-layer surfaces (flat, unnested containers). Lead straight with the primary H1 headline and direct copy so layout explains the product without filler tags or eyebrows.
 - **Plain editorial copy:** Write headings, labels, and UI copy in natural language; reserve code-style punctuation (`//`, middle dots, leading hyphens) strictly for briefs requesting a code aesthetic.
+- **Silent protocol:** Keep design seeds, subpattern derivation math, score thresholds, and internal critic-loop mechanics out of UI copy and user-facing design discussions (surface critic findings only when reporting a review plateau).
 - **Delegate craft & a11y:** Hand off UX critique, anti-slop distilling, polish, motion, hardening, and accessibility checks to **`impeccable`** and **`web-design-guidelines`** (if missing, prompt user to install via `npx skills add pbakaus/impeccable -g` and `npx skills add vercel-labs/agent-skills -s web-design-guidelines -g`).
