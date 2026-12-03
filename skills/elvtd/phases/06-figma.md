@@ -10,7 +10,7 @@ Pull Figma frames into code or push coded routes/UI kits back to Figma at any ph
 
 ## Steps
 
-- **Pull (Figma to Code):** Check `.design-agent/figma-cache/` first and never re-read an unchanged node. On initial import, map variables/layout into `DESIGN.md` and the repo's real UI kit; on canvas-edit pulls, diff against the previous snapshot and patch copy, spacing, tokens, and section order while preserving working React hooks and interactions.
-- **Push (Code to Figma, on-demand only):** Push only when explicitly asked. Hide dev/route toolbars (`?clean=1` or clean preview route), push via `generate_figma_design` or Tier 1/write tools, and record the resulting Figma URL.
+- **Pull (Figma to Code):** Check `.design-agent/figma-cache/` first and never re-read an unchanged node. On initial import, map variables/layout into `DESIGN.md` (aligning `Spacing` collections, Auto Layout padding/gaps, and composite type styles per [`../UI_DESIGN_SYSTEM.md`](../UI_DESIGN_SYSTEM.md)) and the repo's real UI kit; on canvas-edit pulls, diff against the previous snapshot and patch copy, spacing, tokens, and section order while preserving working React hooks and interactions.
+- **Push (Code to Figma, on-demand only):** Push only when explicitly asked. Hide dev/route toolbars (`?clean=1` or clean preview route), push via `generate_figma_design` or Tier 1/write tools (binding `Spacing` variables & type styles per [`../UI_DESIGN_SYSTEM.md`](../UI_DESIGN_SYSTEM.md) where supported), and record the resulting Figma URL.
 
 **Done when:** Official Figma reads are cached locally without redundant fetches, pulled edits preserve interactive code logic, or user-requested clean captures/frames succeed with the Figma link reported.

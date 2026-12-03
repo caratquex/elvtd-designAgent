@@ -33,5 +33,6 @@ Invoke **`$elvtd`** openly to have the agent inspect your project and ask **"Whi
 
 ## Extras in This Repository
 
+- **[`UI_DESIGN_SYSTEM.md`](./skills/elvtd/UI_DESIGN_SYSTEM.md)** — Disclosed `4px/8px` spacing & typography token system, responsive type scale, CSS custom properties, Figma variable mapping, and viewport-fit framing rules for 3D models/focal visuals across all sections.
 - **[`tools/`](./tools/)** *(kept outside `skills/` so there is zero agent context bloat)* — Standalone, zero-backend browser utilities (`trace-lines.html`, `connected-lines.html`, `symbol-halftone.html`) for generating custom SVG/PNG visuals when a project calls for them.
 - **[`docs/figma-mcp-setup.md`](./docs/figma-mcp-setup.md)** — Starter/Free plan setup for community plugin-bridge MCP (`figma-console-mcp` / `claude-talk-to-figma-mcp`) and official `mcp.figma.com` quota caching.

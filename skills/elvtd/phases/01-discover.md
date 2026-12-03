@@ -22,7 +22,7 @@ Expand creative direction with a structured random seed and dual-track reference
    - **Spatial rhythm, radii & surface feel:** Number runs suggest spacing rhythm and border-radius scale; streaks suggest directional ground contrast or sweep; alternation suggests tight vs. airy Page Rhythm pacing.
    - **Apply judgment:** Never sacrifice accessibility, contrast, or product fit to the seed. Keep the seed silent per `SKILL.md`.
 
-3. **Write Root `DESIGN.md`:** Anchor on the project's chosen UI kit (`shadcn/ui`, `daisyUI`, `Material 3`, `iOS HIG`, or existing repo kit):
+3. **Write Root `DESIGN.md`:** Anchor on the project's chosen UI kit (`shadcn/ui`, `daisyUI`, `Material 3`, `iOS HIG`, or existing repo kit) and default `4px/8px` spacing + responsive type scale in [`../UI_DESIGN_SYSTEM.md`](../UI_DESIGN_SYSTEM.md):
 
    ```markdown
    # DESIGN.md

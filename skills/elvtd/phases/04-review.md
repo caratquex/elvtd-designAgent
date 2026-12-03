@@ -5,7 +5,7 @@ Building is not done until an **independent blind critic subagent** scores the r
 ## Blind Critic Loop (Mandatory)
 
 1. **Capture Real Viewports + Grayscale:** Render the live design in a real browser (Playwright, preview/DevTools MCP, or `impeccable shot`) and save screenshots for iteration `N` (e.g., `.design-review/iter-N/`):
-   - **Desktop** (`1440x900`), **Tablet** (`768x1024`), **Mobile** (`390x844`), and a **B&W grayscale** capture (`filter: grayscale(100%)` or desaturated).
+   - **Desktop** (`1440x900`), **Tablet** (`768x1024`), **Mobile** (`390x844`), **every section containing a 3D model or major focal visual**, and a **B&W grayscale** capture (`filter: grayscale(100%)` or desaturated).
 2. **Spawn a Fresh Blind Critic Subagent:** Launch a brand-new subagent every iteration (strongest available vision-capable model) whose prompt contains **ONLY**:
    - `Read <screenshot paths> — that is all you get: rendered screenshots only. No code, no implementation details, no earlier iterations or critiques.`
    - **Objectivity Ladder (highest rung available):** If professional reference screenshots exist from Phase 1 (user-supplied Aesthetic/Usability inspiration), include those image paths and ask the critic to rank every design (references + candidate) by craft and taste. Otherwise use the studio-bar baseline alone.
