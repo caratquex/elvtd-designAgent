@@ -9,7 +9,7 @@ Lock spatial structure and pacing using bare-bones grayscale wireframes before e
 
 ## Steps
 
-1. **Keep Wireframes Bare-Bones:** Render plain neutral blocks (`neutral-50` to `neutral-900`) with real or draft headlines, one-line copy slots, and simple labeled placeholder rectangles (`[Hero visual]`, `[Product demo]`)—unstyled typography, open hero canvas, zero icons, zero shadows, zero color, zero interactivity.
+1. **Keep Wireframes Bare-Bones:** Render plain neutral blocks (`neutral-50` to `neutral-900`) with draft headlines, real-length copy slots, and labeled placeholder rectangles (`[Hero visual]`, `[Product demo]`) for ordinary media—or a **simplified grayscale silhouette** whenever type-to-subject interplay is central to the brief (unstyled type, open hero canvas, zero icons, shadows, color, or interactivity).
 2. **Build 3 Layout Versions:** Render three simple switchable wireframe variants inside the project stack so layout structures can be compared quickly:
    - **Version A — Centered:** strong central axis and focused vertical cadence.
    - **Version B — Split-Screen / 2-Column:** side-by-side copy and visual balance.
