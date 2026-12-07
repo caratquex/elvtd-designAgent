@@ -1,6 +1,6 @@
 # UI Design System — Spacing & Typography
 
-Apply [`SKILL.md`](./SKILL.md) **Shared System Defaults** (`DESIGN.md` lock, font baseline, open canvas, flat hierarchy) and any existing project design system first; otherwise use these tokens and defaults to structure spacing, typography, and layout. Optical balance and accessibility override rigid math.
+Apply [`SKILL.md`](./SKILL.md) **Shared System Defaults** (`DESIGN.md` lock, font baseline, open canvas, flat hierarchy, **perceptual uniformity** via `OKLCH ΔL >= 0.20`, and **visual rhythm** via `Page Rhythm` + spacing cadence) and any existing project design system first; otherwise use these tokens and defaults to structure spacing, typography, and layout. Optical balance and accessibility override rigid math.
 
 ## 1. Spacing System (`4px` Base / `8px` Grid)
 
@@ -66,7 +66,7 @@ Use `16px` as default body size and pair `DESIGN.md` Main (`>= 4` weights) + Dis
 
 - **Unitless `line-height` starting ranges:** Hero/Display `1.0–1.15`, H1 `1.05–1.20`, H2 `1.10–1.30`, H3–H4 `1.20–1.40`, Body `1.40–1.60` (`~1.50`), Captions `1.30–1.50`. Never fix a text container height so wrapped or enlarged text clips.
 - **Proportional tracking (`em`):** Figma `-2%` equals CSS `letter-spacing: -0.02em`, not `-2px`. Ranges: Display `-0.02em` to `-0.05em`, H1 `-0.015em` to `-0.03em`, H2 `-0.01em` to `-0.02em`, H3 `-0.005em` to `-0.015em`, Body `0` (`-0.005em` to `+0.005em`), Caption `0` to `+0.02em`. Adjust optically for condensed fonts, serifs, or non-Latin scripts.
-- **Kerning, numerals & alignment:** Keep normal word spacing and `font-kerning: normal`; left-align UI paragraphs (avoid full justification), use `font-variant-numeric: tabular-nums` on aligned numbers, and target `45–75` characters per line (`max-width: 65ch`) with natural mobile wrapping.
+- **Kerning, optical sizing, tabular figures & baseline alignment:** Keep normal word spacing, `font-kerning: normal`, and `font-optical-sizing: auto` (preferring optical display cuts on `40px+` headings); align text, inline icons, badges, and adjacent UI controls to a shared typographic **baseline alignment**; left-align UI paragraphs (avoid full justification); use **tabular figures** (`font-variant-numeric: tabular-nums`) on aligned numbers, tables, and live counters; and target `45–75` characters per line (`max-width: 65ch`) with natural mobile wrapping.
 - **Responsive defaults (Mobile → Desktop):** Display `40/44px` → `64/72px`, H1 `32/40px` → `48/52px`, H2 `24/32px` → `32/40px`, Body M `16/24px`, Body S `14/20px`.
 
 ## 3. CSS Tokens & Figma Mapping
@@ -102,6 +102,6 @@ Use `16px` as default body size and pair `DESIGN.md` Main (`>= 4` weights) + Dis
 
 ## 4. Accessibility & Optical Exceptions
 
-- **Touch targets:** Aim for `44pt` (iOS), `48dp` (Android), and `>= 24x24px` (WCAG 2.2 AA web minimum, preferring larger comfortable targets).
-- **Zoom & text-spacing resilience:** Ensure layouts withstand WCAG text-spacing overrides (`1.5x` line-height, `2x` paragraph spacing, `0.12em` letter-spacing, `0.16em` word-spacing) without clipping, overlapping, or horizontal scroll.
-- **Optical & script exceptions:** Allow optical nudges for icons, irregular glyphs, and curved edges while keeping underlying tokens intact; test non-Latin scripts directly rather than assuming Latin tracking/leading ratios.
+- **Touch targets & situational impairment:** Aim for `44pt` (iOS), `48dp` (Android), and `>= 24x24px` (WCAG 2.2 AA web minimum, preferring larger comfortable targets), accounting for **situational impairment** (bright glare contrast, one-handed thumb reach, or distracted use).
+- **Dynamic Type, zoom & text-spacing resilience:** Support OS/browser scaling and **Dynamic Type** (`rem`-based typography and flexible containers that adapt hierarchy cleanly) and withstand WCAG text-spacing overrides (`1.5x` line-height, `2x` paragraph spacing, `0.12em` letter-spacing, `0.16em` word-spacing) without clipping, overlapping, or horizontal scroll.
+- **Optical alignment, centering & overshoot:** Allow **optical alignment** and **optical centering** (nudging asymmetrical shapes like play triangles, irregular glyphs, and curved edges—honoring typographic **overshoot**—so visual balance matches cleanly while keeping underlying tokens intact); test non-Latin scripts directly rather than assuming Latin tracking/leading ratios.

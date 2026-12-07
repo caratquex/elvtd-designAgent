@@ -29,10 +29,13 @@ Invoke **`$elvtd`** openly to have the agent inspect your project and ask **"Whi
 | **5. Ship** | `$elvtd ship` | Locks the winning direction into reusable UI Kit primitives, production `DESIGN.md`, and continuous polish via **`impeccable`**. |
 | **6. Figma** | `$elvtd figma` | Standalone bidirectional Figma MCP sync at any phase (Starter-safe community bridge, cached official remote MCP, or graceful screenshot/direct fallback). |
 
+You can also invoke **`$elvtd ux`** anytime on demand to audit/apply always-on UX & interaction defaults or get tailored pattern recommendations logged into `DESIGN.md`.
+
 ---
 
 ## Extras in This Repository
 
 - **[`UI_DESIGN_SYSTEM.md`](./skills/elvtd/UI_DESIGN_SYSTEM.md)** — Disclosed `4px/8px` spacing & typography token system, responsive type scale, CSS custom properties, Figma variable mapping, and viewport-fit framing rules for 3D models/focal visuals across all sections.
+- **[`UX_INTERACTION_CRAFT.md`](./skills/elvtd/UX_INTERACTION_CRAFT.md)** — Two-tier UX & interaction craft guide separating silent always-on defaults (perception, ergonomics, continuity, reliability) from trigger-based contextual recommendations (touch physics, optimistic/local-first state, faceted discovery, AI interaction).
 - **[`tools/`](./tools/)** *(kept outside `skills/` so there is zero agent context bloat)* — Standalone, zero-backend browser utilities (`trace-lines.html`, `connected-lines.html`, `symbol-halftone.html`) for generating custom SVG/PNG visuals when a project calls for them.
 - **[`docs/figma-mcp-setup.md`](./docs/figma-mcp-setup.md)** — Starter/Free plan setup for community plugin-bridge MCP (`figma-console-mcp` / `claude-talk-to-figma-mcp`) and official `mcp.figma.com` quota caching.

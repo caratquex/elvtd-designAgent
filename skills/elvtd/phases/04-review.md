@@ -16,6 +16,6 @@ Building is not done until an **independent blind critic subagent** scores the r
 
 ## Final Code & Accessibility Pass
 
-Once visual review passes `>= 9.0/10` (or hits plateau), run **`web-design-guidelines`** (semantic HTML, keyboard/focus states, contrast ratios, form labels, `file:line` fixes) and fix any blocking issues. Keep the seed, internal score threshold, and critic procedure silent when presenting clean results per `SKILL.md`.
+Once visual review passes `>= 9.0/10` (or hits plateau), run **`web-design-guidelines`** (semantic HTML, keyboard/focus states, contrast ratios, form labels, `file:line` fixes), verify Tier 1 runtime/interaction defaults plus any `DESIGN.md` Tier 2 patterns from [`../UX_INTERACTION_CRAFT.md`](../UX_INTERACTION_CRAFT.md), and fix any blocking issues. Keep the seed, internal score threshold, and critic procedure silent when presenting clean results per `SKILL.md`.
 
 **Done when:** Every presented direction clears an independent blind critic score `>= 9.0/10` (or hits the plateau guard cleanly reported), passes every `SKILL.md` Shared System Default and `web-design-guidelines`, and a concise direction comparison is ready for the user.
